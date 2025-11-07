@@ -10,7 +10,7 @@ body {
   width: 270px;
   background-color: #f8f8f8;
   padding: 15px;
-  max-height: 600px;
+  height: 300px;
   overflow-y: auto;
   border: 1px solid #ccc;
   background-color: #fdfdfd;
