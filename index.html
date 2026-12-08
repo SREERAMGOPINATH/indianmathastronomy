@@ -1,144 +1,95 @@
 <!DOCTYPE html>
 <html lang="sa">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Web of Indian Math and Astronomy</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Noto Serif', serif;
-      background: whitesmoke;
-      color: #f4e8d8;
-    }
-
-    header {
-      background: black;
-      padding: 2rem;
-      text-align: center;
-      border-bottom: 4px solid #d4af37;
-    }
-
-    header h1 {
-      font-size: 2.5rem;
-      margin: 0;
-      color: #ffd700;
-    }
-
-    header h2 {
-      font-size: 1.2rem;
-      color: #ffffff;
-    }
-
-    .container {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.5rem;
-      padding: 2rem;
-      color: whitesmoke;
-    } 
-
-    .card {
-      background: #000435;
-      border: 2px solid #e7ddd2;
-      border-radius: 12px;
-      padding: 1.5rem;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-      transition: transform 0.3s;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-    }
-
-    .card a:visited {
-  color: #ff9900; /* 🎯 bright orange for visited */
-}
-
-
-    .card h3 {
-      margin-bottom: 1rem;
-    }
-
-    .card ul {
-      list-style-type: '📜';
-      padding-left: 1.2rem;
-    }
-
-    .card ul li {
-      margin-bottom: 0.5rem;
-    }
-
-    @media (max-width: 600px) {
-      header h1 { font-size: 2rem; }
-      header h2 { font-size: 1rem; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web of Indian Math and Astronomy</title>
+<meta name="description" content="A repository of Indian mathematical and astronomical texts, with a finder for unedited texts and their manuscripts.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe2c0;--fg:#2a1d10;--mut:#6e5a40;--card:#f9f0d8;--bd:#c9b184;--ac:#9c2a14;--gold:#b8860b}
+@media (prefers-color-scheme:dark){:root{--bg:#1b150e;--fg:#eadcb8;--mut:#b09c78;--card:#261e13;--bd:#4f3f27;--ac:#e5684f;--gold:#d9a93a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.55 'EB Garamond','Noto Serif Devanagari',Georgia,serif;background-image:repeating-linear-gradient(0deg,transparent 0 5px,rgba(120,90,40,.06) 5px 6px)}
+.dv{font-family:'Noto Serif Devanagari','EB Garamond',serif}
+header{text-align:center;padding:36px 16px 28px;border-bottom:3px double var(--ac);margin:0 auto;max-width:1000px}
+header .om{color:var(--ac);font-size:1.1rem;letter-spacing:.1em}
+header h1{margin:.25em 0 .1em;font-weight:500;font-size:clamp(1.6rem,5vw,2.6rem);line-height:1.3;color:var(--ac)}
+header p{margin:.2em 0 0;color:var(--mut);font-style:italic;font-size:1.1rem}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 40px}
+h2.sec{font-weight:500;font-size:1.05rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:12px;margin:8px 0 16px}
+h2.sec::after{content:"";flex:1;border-top:1px solid var(--bd)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{position:relative;background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--ac);border-radius:4px;padding:16px 18px 14px 24px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.card::before{content:"";position:absolute;left:8px;top:50%;width:8px;height:8px;border-radius:50%;background:var(--bg);border:1px solid var(--bd)}
+.card h3{margin:0 0 .5em;font-weight:500;font-size:1.25rem;color:var(--ac)}
+.card ul{list-style:none;margin:0;padding:0}
+.card li{padding:3px 0;border-top:1px dotted var(--bd)}
+.card li:first-child{border-top:0}
+.card a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--ac)}
+.card a::after{content:" →";color:var(--ac)}
+.card a:hover{color:var(--ac)}
+.card li.soon{color:var(--mut)}
+.feature{display:block;margin-top:28px;background:var(--card);border:1px solid var(--bd);border-top:4px solid var(--ac);border-radius:4px;padding:20px 22px;text-decoration:none;color:var(--fg)}
+.feature h3{margin:0;font-weight:500;font-size:1.4rem;color:var(--ac)}
+.feature .en{font-size:1.05rem;color:var(--mut);margin:.1em 0 .6em;font-style:italic}
+.feature p{margin:.3em 0}
+.feature .go{display:inline-block;margin-top:.6em;color:var(--ac);border-bottom:1px solid var(--ac)}
+.feature:hover{box-shadow:0 2px 10px rgba(0,0,0,.15)}
+footer{text-align:center;color:var(--mut);font-size:.9rem;padding:0 16px 28px}
+</style>
 </head>
 <body>
-  <header>
-    <h1 style="font-weight: 500;">भारतीयगणितज्यौतिषग्रन्थसङ्ग्रहः</h1>
-    <h2 style="font-family: Calibri, sans-serif; font-weight: 300;">A repository of Indian mathematical and astronomical texts</h2>
-  </header>
+<header>
+  <div class="om dv">॥ श्रीः ॥</div>
+  <h1 class="dv">भारतीयगणितज्यौतिषग्रन्थसङ्ग्रहः</h1>
+  <p>Web of Indian Math and Astronomy — a repository of Indian mathematical and astronomical texts</p>
+</header>
 
-  <section class="container">
-    <div class="card">
-      <h3 style="font-weight: 300;"><center>आर्यभटः</center></h3>
-      <ul>
-        <li>आर्यभटीयम्</a></li>
-        <li>आर्यभटसिद्धान्तः</li>
-      </ul>
-    </div>
+<main>
+  <h2 class="sec dv">ग्रन्थकाराः</h2>
+  <section class="grid">
+    <div class="card"><h3 class="dv">आर्यभटः</h3><ul>
+      <li class="soon dv">आर्यभटीयम्</li>
+      <li class="soon dv">आर्यभटसिद्धान्तः</li></ul></div>
 
-    <div class="card">
-      <h3 style="font-weight: 300;"><center>ब्रह्मगुप्तः</center></h3>
-      <ul>
-        <li>ब्रह्मस्फुटसिद्धान्तः</li>
-        <li>खण्डखाद्यकम्</li>
-      </ul>
-    </div>
+    <div class="card"><h3 class="dv">ब्रह्मगुप्तः</h3><ul>
+      <li class="soon dv">ब्रह्मस्फुटसिद्धान्तः</li>
+      <li class="soon dv">खण्डखाद्यकम्</li></ul></div>
 
-    <div class="card">
-      <h3 style="font-weight: 300;"><center>भास्कराचार्यः</center></h3>
-      <ul>
-        <li>लीलावती</li>
-        <li><a href=bijaganita.html>बीजगणितम्</a></li>
-        <li>सिद्धान्तशिरोमणिः</li>
-      </ul>
-    </div>
+    <div class="card"><h3 class="dv">भास्कराचार्यः</h3><ul>
+      <li class="soon dv">लीलावती</li>
+      <li class="dv"><a href="bijaganita.html">बीजगणितम्</a></li>
+      <li class="soon dv">सिद्धान्तशिरोमणिः</li></ul></div>
 
-    <div class="card">
-      <h3 style="font-weight: 300;"><center>वराहमिहिरः</center></h3>
-      <ul>
-        <li>बृहत्संहिता</li>
-        <li>पञ्चसिद्धान्तिका</li>
-      </ul>
-    </div>
+    <div class="card"><h3 class="dv">वराहमिहिरः</h3><ul>
+      <li class="soon dv">बृहत्संहिता</li>
+      <li class="soon dv">पञ्चसिद्धान्तिका</li></ul></div>
 
-    <div class="card">
-      <h3 style="font-weight: 300;"><center>माधवः</center></h3>
-      <ul>
-        <li>लग्नप्रकरणम्</li>
-        <li>वेण्वारोहः</li>
-      </ul>
-    </div>
+    <div class="card"><h3 class="dv">माधवः</h3><ul>
+      <li class="soon dv">लग्नप्रकरणम्</li>
+      <li class="soon dv">वेण्वारोहः</li></ul></div>
 
-    <div class="card">
-      <h3 style="font-weight: 300;"><center>नीलकण्ठः परमेश्वरश्च</center></h3>
-      <ul>
-        <li>तन्त्रसङ्ग्रहः</li>
-        <li><a href=nilakantabhasya.html>आर्यभटीयभाष्यम्</a></li>
-        <li>ज्योतिर्मीमांसा</li>
-        <li>सिद्धान्तदर्पणः</li>
-        <li><a href="suryasiddhantabh.html">सूर्यसिद्धान्तविवरणम्</a></li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3 style="font-weight: 300;"><center>गणनाः</center></h3>
-      <ul>
-        <li><a href="calculator.html">Calculate</a></li>
-      </ul>
-    </div>
+    <div class="card"><h3 class="dv">नीलकण्ठः परमेश्वरश्च</h3><ul>
+      <li class="soon dv">तन्त्रसङ्ग्रहः</li>
+      <li class="dv"><a href="nilakantabhasya.html">आर्यभटीयभाष्यम्</a></li>
+      <li class="soon dv">ज्योतिर्मीमांसा</li>
+      <li class="soon dv">सिद्धान्तदर्पणः</li>
+      <li class="dv"><a href="suryasiddhantabh.html">सूर्यसिद्धान्तविवरणम्</a></li></ul></div>
+
+    <div class="card"><h3 class="dv">गणनाः</h3><ul>
+      <li><a href="calculator.html">Calculate</a></li></ul></div>
   </section>
+
+  <h2 class="sec dv" style="margin-top:36px">हस्तलिखितकोशाः · Manuscript Repositories</h2>
+  <a class="feature" href="manuscripts.html">
+    <h3 class="dv">अप्रकाशितग्रन्थसूची</h3>
+    <div class="en">Unedited texts and where their manuscripts are</div>
+    <p>A searchable list of 188 works of Indian astronomy and mathematics that are still unedited and unpublished (after M. D. Srinivas, 2019), with the manuscripts of each recorded in Pingree’s <i>Census of the Exact Sciences in Sanskrit</i>. Search without diacritics, or filter by repository such as BORI, RORI, Benares or GOML.</p>
+    <span class="go">Open the manuscript finder →</span>
+  </a>
+</main>
+<footer>Texts shown in grey are yet to be added.</footer>
 </body>
 </html>
